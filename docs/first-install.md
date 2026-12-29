@@ -1,3 +1,5 @@
+> **0.3.0 更新**　macOS 20.x 请优先看 [最新安装步骤](../README.md)。下文保留旧版本操作记录。新版使用 Bun 加载中文，支持手动下载社区简体词库。
+
 # 安装 Claude 中文插件
 
 需要 magpie、Node.js 22+，以及已配置第三方 Gateway 模式的 Claude Desktop。

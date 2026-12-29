@@ -1,3 +1,5 @@
+> **0.3.0 更新**　macOS 20.x 请优先看 [最新安装步骤](../README.md)。下文保留旧版本操作记录。新版使用 Bun 加载中文，支持手动下载社区简体词库。
+
 # macOS 运行时中文
 
 当前源码候选 0.2.2 支持外部 `ion-dist` 目录和 Claude 4.29.0 的 `ion-dist.asar` 布局。官方语言目录只加载到运行中的第三方 Gateway 窗口内存，不修改 `Claude.app`、ASAR 或应用签名，不改变 Gateway。

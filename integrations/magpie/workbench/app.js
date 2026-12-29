@@ -1,6 +1,6 @@
 (async () => {
   const labels = { source: '应用位置', root: '独立副本', profile: '3p 数据', gateway: '网关配置', catalog: '语言资源', caches: '可用缓存', locale: '默认语言' };
-  const names = { 'browser-update': '通过浏览器更新官方词库并加载中文', check: '检查兼容性', install: '写入语言资源', detect: '检查网关', status: '查看状态', plan: '查看计划', 'import-cache': '导入语言缓存', prepare: '创建独立副本', switch: '切换语言', launch: '启动独立副本', restore: '恢复原始语言文件', 'mac-apply': '立即加载中文', 'mac-restore': '撤销中文注入' };
+  const names = { 'community-update': '从 GitHub 下载 javaht 社区简体中文词库并加载（非官方，约 5.7 MB）', 'browser-update': '通过浏览器更新官方词库并加载中文', check: '检查兼容性', install: '写入语言资源', detect: '检查网关', status: '查看状态', plan: '查看计划', 'import-cache': '导入语言缓存', prepare: '创建独立副本', switch: '切换语言', launch: '启动独立副本', restore: '恢复原始语言文件', 'mac-apply': '立即加载中文', 'mac-restore': '撤销中文注入' };
   const localeNames = { 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文' };
   const log = document.getElementById('log');
   const selector = document.getElementById('locale-select');
@@ -32,7 +32,7 @@
     document.getElementById('paths').append(list);
     selector.value = state.paths.locale;
     document.getElementById('mode').textContent = isMac
-      ? '当前目标：正在运行的 Claude 第三方模式窗口。通过 Claude 自己的开发者主进程调试器注入官方中文资源，不修改 Claude.app、签名或网关。'
+      ? '当前目标：正在运行的 Claude 第三方模式窗口。通过 Claude 自己的开发者主进程调试器加载已校验的中文词库，不修改 Claude.app、签名或网关。'
       : copyMode ? '当前目标：独立测试副本。操作不会安装到日常应用。' : '当前目标：现有应用的语言文件。保留现有配置；受保护的商店安装会拒绝修改。';
     document.getElementById('guard').textContent = isMac
       ? '需要 Claude 已开启 allowDevTools，并允许 Terminal 或 magpie 使用辅助功能。加载完成后会关闭主进程调试器；保持 magpie 运行并启用自动加载时，重启 Claude 后会自动加载。'

@@ -1,3 +1,5 @@
+> **0.3.0 更新**　macOS 20.x 请优先看 [最新安装步骤](../README.md)。下文保留旧版本操作记录。新版使用 Bun 加载中文，支持手动下载社区简体词库。
+
 # 插件设置与常见问题
 
 当前安装路径为 `github:liwenjinchn/claude-desktop-zh` 或本仓库目录；同源插件只保留一个安装记录。macOS 首次准备见[安装步骤](first-install.md)。

@@ -29,6 +29,7 @@ inspect       [--source <Claude app directory or Claude.app>]
 detect-3p     [--profile-dir <Claude-3p directory>]
 plan          [--source <app>] [--locale zh-Hans|zh-Hant] [--catalog-dir <dir>]
 runtime-export [--source <app>] [--locale zh-Hans|zh-Hant] --output <new JS file>
+community-update   Download and verify the pinned community zh-Hans dictionary (macOS)
 mac-apply     [--source <Claude.app>] [--locale zh-Hans|zh-Hant] [--catalog-dir <dir>] [--state-dir <dir>]
               [--launch] [--manual] [--keep-inspector] [--keep-inspect-page]
 mac-restore   [--source <Claude.app>] [--state-dir <dir>] [--manual] [--keep-inspector]
@@ -123,6 +124,12 @@ async function main() {
     case 'detect-3p': result = detect3p(options['profile-dir'] ?? profile().directory); break;
     case 'plan': result = plan(source(), directory(), locale()).report; break;
     case 'runtime-export': result = buildRuntimeLocalization(source(), directory(), locale(), required(options, 'output')); break;
+    case 'community-update': {
+      if (process.platform !== 'darwin') throw new Error('macOS only');
+      const { communityCatalog } = await import('../lib/community-catalog.mjs');
+      result = await communityCatalog(source(), options['catalog-dir'] ?? defaultLayout().catalogDirectory, locale());
+      break;
+    }
     case 'mac-apply': result = await applyMacLocalization(macOptions()); break;
     case 'mac-restore': result = await restoreMacLocalization(macOptions()); break;
     case 'mac-status': result = await macStatus({ source: options.source, stateDirectory: options['state-dir'] }); break;

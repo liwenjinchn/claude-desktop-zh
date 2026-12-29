@@ -1,8 +1,8 @@
 {
   "name": "magpie-claude-zh",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
-  "description": "为原版 Claude Desktop 的第三方模式加载官方中文界面，保留原来的设置、会话和历史。默认简体中文。",
+  "description": "Claude Desktop 中文汉化，适配 macOS 20.3155.2 的 Gateway、Projects 和线程侧栏。支持可选社区简体词库。",
   "license": "MIT",
   "type": "module",
   "main": "server.mjs",

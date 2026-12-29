@@ -1,3 +1,5 @@
+> **0.3.0 更新**　macOS 20.x 请优先看 [最新安装步骤](../README.md)。下文保留旧版本操作记录。新版使用 Bun 加载中文，支持手动下载社区简体词库。
+
 # 0.2.2 发布候选检查
 
 当前源码候选：`magpie-claude-zh@0.2.2`。规范仓库：`liwenjinchn/claude-desktop-zh`，原作者署名及 MIT 许可保留。

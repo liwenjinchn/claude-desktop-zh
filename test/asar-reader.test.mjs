@@ -57,3 +57,12 @@ test('ASAR reader refuses links and truncated headers', t => {
   fs.writeFileSync(linked.file, Buffer.from('bad'));
   assert.throws(() => readAsar(linked.file), /bounds/);
 });
+
+test('inline English uses sibling schemas without leaking translated fallback', t => {
+  const f = fixture(t, h => {
+    const d = h.files.i18n.files;
+    d['fr-FR.json'] = d['ja-JP.json'] = d['en-US.json'];
+    delete d['en-US.json'];
+  });
+  assert.equal(runtimeSpec(f.app, f.catalog, 'zh-Hans').base.key0, '你好 {name}');
+});
